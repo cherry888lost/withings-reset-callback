@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Withings Callback</title>
+  <meta name="robots" content="noindex">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;background:#07080d;color:#f7f3e8;display:grid;place-items:center;min-height:100vh;margin:0}.card{max-width:560px;padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.06)}a{color:#d7b46a}</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Withings callback ready</h1>
+    <p id="msg">Checking callback parameters…</p>
+    <p>If you are not redirected automatically, <a id="manual" href="#">click here</a>.</p>
+  </div>
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyINIRE0t55eCFzlVldYWBsNO6Sa8VUaD59j1LnDqCS96DipdzGTm6gVn53tcN7s6LB/exec';
+    const qs = window.location.search || '';
+    const target = GAS_URL + qs;
+    document.getElementById('manual').href = target;
+    if (qs.includes('code=') || qs.includes('error=')) {
+      document.getElementById('msg').textContent = 'Redirecting back to the 90 Day Reset dashboard…';
+      window.location.replace(target);
+    } else {
+      document.getElementById('msg').textContent = 'Callback URL is reachable. You can use this URL in Withings.';
+    }
+  </script>
+</body>
+</html>
